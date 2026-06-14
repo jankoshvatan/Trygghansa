@@ -15,6 +15,7 @@ cor_matrix <- cor(numeric_df)
 corrplot(cor_matrix, method = "color", type = "lower",
          addCoef.col = "black", number.cex = 0.7)
 
+mean_charges <- mean(df_clean$charges)
 
 distribution <- ggplot(df_clean, aes(x = charges)) +
   geom_histogram(bins = 30, fill = "#6FAED9") +
@@ -22,6 +23,12 @@ distribution <- ggplot(df_clean, aes(x = charges)) +
     title = "Fördelning av försäkringskostnader",
     x = "Försäkringskostnad",
     y = "Antal personer"
+  ) +
+  geom_vline(
+    xintercept = mean_charges,
+    color = "red",
+    linetype = "dashed",
+    linewidth = 1
   ) +
   theme_gray(base_size = 13) +
   theme(
@@ -72,6 +79,11 @@ age_vs_charges <- ggplot(df_clean, aes(x = age, y = charges)) +
 exercise_vs_chages <- ggplot(df_clean, aes(x = exercise_level, y = charges)) +
   geom_boxplot(
     fill = "#6FAED9"
+  ) +
+  labs(
+    title = "Samband mellan träning och försäkringskostnad",
+    x = "Tränings nivå",
+    y = "Försäkringskostnad"
   )
 
 

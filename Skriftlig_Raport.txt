@@ -1,0 +1,45 @@
+Analys av försäkringskostnader
+
+Syfte
+
+Syftet med arbetet var att undersöka vilka faktorer som påverkar 
+försäkringskostnader och att analysera om en regressionsmodell kan användas för 
+att förutsäga framtida kostnader. Målet var att identifiera de viktigaste 
+variablerna och utvärdera hur bra modellen fungerar som beslutsstöd.
+
+Metod
+
+Analysen genomfördes i R genom att först rensa och undersöka datan. Därefter 
+skapades olika diagram, bland annat histogram, spridningsdiagram och boxplots, 
+för att analysera sambanden mellan olika variabler och försäkringskostnaderna. 
+Slutligen skapades två linjära regressionsmodeller där den första innehöll 
+ålder, BMI, rökstatus och kronisk sjukdom, medan den andra modellen inkluderade 
+fler variabler.
+
+Resultat
+
+Histogrammet visade att försäkringskostnaderna är högerskevt fördelade, där de
+flesta kunder har relativt låga kostnader medan ett mindre antal har mycket höga
+kostnader. Både BMI och ålder visade positiva samband med kostnaderna, men
+sambandet med ålder var tydligare. Personer med högre träningsnivå hade generellt
+något lägre försäkringskostnader, men skillnaden var inte särskilt stor.
+Den tydligaste skillnaden fanns mellan rökare och icke-rökare, där rökare hade
+betydligt högre försäkringskostnader.
+
+Regressionsanalys
+
+Den första regressionsmodellen visade att ålder, BMI, rökning och kronisk
+sjukdom har statistiskt signifikanta samband med försäkringskostnaden
+och förklarade ungefär 70 % av variationen i datan. Den andra modellen gav ett
+ännu bättre resultat med ett R²-värde på cirka 0,75 och visade att även
+försäkringsplan, tidigare olyckor och tidigare skadeanmälningar påverkar
+kostnaden. Grafen över faktiska och predikterade värden visade att modellen
+följer den övergripande trenden ganska bra.
+
+Slutsatser och begränsningar
+
+Resultatet visar att rökning är den faktor som har störst påverkan på
+försäkringskostnaderna, följt av kronisk sjukdom, ålder och BMI.
+Regressionsmodellen fungerar som ett bra stöd för att uppskatta framtida
+kostnader, men den kan inte förklara all variation eftersom det finns andra
+faktorer som inte ingår i datamängden.

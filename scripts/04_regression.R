@@ -19,9 +19,8 @@ model_2 <- lm(
 )
 
 
-summary(model_1)
-
-summary(model_2)
+summary_model_1 <- summary(model_1)
+summary_model_2 <- summary(model_2)
 
 
 model_diagnostic <- df_clean %>% 
@@ -46,7 +45,7 @@ ggplot(model_diagnostic, aes(x = fitted_value, y = residual)) +
   )
 
 
-ggplot(model_diagnostic, aes(x = fitted_value, y = charges)) +
+predict_vs_real <- ggplot(model_diagnostic, aes(x = fitted_value, y = charges)) +
   geom_point(alpha = 0.5) +
   geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "red") +
   labs(
@@ -55,11 +54,9 @@ ggplot(model_diagnostic, aes(x = fitted_value, y = charges)) +
     y = "Faktiskt pris"
   )
 
+ggsave("output/figures/predict_vs_real.png", predict_vs_real, width = 8, height = 5)
 
 
-
-qqnorm(resid(model_lm))
-qqline(resid(model_lm), col = "red")
 
 
 

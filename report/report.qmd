@@ -1,5 +1,134 @@
 ---
-title: "report"
+title: "försäkrings report"
 format: html
+editor: 
+  markdown: 
+    wrap: 72
 ---
 
+# Introduktion
+
+I rapporten analyseras ett dataset som innehåller information om kunder
+och deras försäkringskostnader. Med hjälp av visualiseringar och
+regressionsanalys skapas en bättre förståelse för vilka faktorer som
+påverkar försäkringskostnaderna. En regressionsmodell har även
+implementerats för att kunna förutsäga och prissätta nya kunders
+försäkringskostnader på ett mer träffsäkert sätt.
+
+# Datastädning
+
+Jag började med att städa datan genom att ta bort onödiga mellanslag och
+omvandla all text till gemener. Anledningen var att vissa kategoriska 
+värden var stavade på olika sätt, vilket kunde leda till att samma kategori
+behandlades som olika värden. Ett undantag var customer_id, som inte
+ändrades eftersom den används som en primär nyckel och ska vara unik
+för varje kund.
+
+Jag analyserade de saknade värdena för att se om det fanns ett mönster
+kring värdena men hittade inget och eftersom bara 5% av raderna saknade
+någon form av data valde jag att ta bort dessa observationer.
+
+Slutligen omvandlades de kategoriska variablerna till faktorer och
+lämpliga nivåer (levels) skapades. Detta gjorde datan enklare att 
+analysera och visualisera samt gjorde den redo att användas i 
+regressionsmodellerna.
+
+```{r}
+distribution
+```
+
+Figuren visar fördelningen av försäkringskostnader i datamängden. De
+flesta personer har kostnader mellan cirka 5 000 och 15 000, medan ett
+mindre antal har betydligt högre kostnader. Den röda streckade linjen
+markerar medelvärdet för försäkringskostnaderna, som ligger runt 10 000.
+Fördelningen är högerskev, vilket indikerar att några höga kostnader
+drar upp medelvärdet.
+
+#Visulaiseringar för olika faktorer och deras korreletion till
+försäkringskostnader
+
+```{r}
+bmi_vs_charges
+```
+
+Grafen visar ett svagt positivt samband mellan BMI och
+försäkringskostnad. Den blå trendlinjen lutar uppåt, vilket tyder på att
+personer med högre BMI i genomsnitt har något högre
+försäkringskostnader. Samtidigt är spridningen stor och det finns många
+personer med liknande BMI men väldigt olika kostnader. Det visar att BMI
+har en viss påverkan, men att det även finns andra faktorer som spelar
+en viktig roll.
+
+```{r}
+age_vs_charges
+```
+
+Grafen visar ett positivt samband mellan ålder och försäkringskostnad.
+Den blå trendlinjen lutar uppåt, vilket tyder på att äldre personer i
+genomsnitt har högre försäkringskostnader. Samtidigt finns det en stor
+spridning i kostnaderna inom alla åldersgrupper, vilket visar att ålder
+inte är den enda faktorn som påverkar kostnaden. Jämfört med BMI-grafen
+ser sambandet med ålder ut att vara något tydligare, men även här spelar
+andra faktorer en viktig roll.
+
+```{r}
+exercise_vs_chages
+```
+
+Boxploten visar att personer med högre träningsnivå generellt verkar ha
+något lägre försäkringskostnader. Skillnaderna mellan grupperna är dock
+inte särskilt stora och det finns stor variation inom varje grupp.
+
+```{r}
+smoker_vs_charges
+```
+
+Grafen visar en tydlig skillnad i försäkringskostnader mellan rökare och
+icke-rökare. Rökare har generellt betydligt högre kostnader, vilket syns
+genom att både medianen och den övre delen av fördelningen ligger klart
+högre än för icke-rökare. Det finns även en viss spridning och några
+avvikande värden i båda grupperna, men rökstatus verkar vara en av de
+faktorer som har störst påverkan på försäkringskostnaden.
+
+# Regressions analys
+
+## modell 1
+
+```{r}
+summary_model_1
+```
+
+Den första regressionsmodellen undersöker sambandet mellan ålder, BMI,
+rökning och kronisk sjukdom med försäkringskostnaden. Alla variabler är
+statistiskt signifikanta (p \< 0,001), vilket tyder på att de har en
+tydlig påverkan på kostnaden. Rökning och kronisk sjukdom har störst
+effekt och ökar försäkringskostnaden med flera tusen enheter i
+genomsnitt. Modellen förklarar ungefär 70 % av variationen i
+försäkringskostnaderna (R² ≈ 0,70).
+
+## Modell 2
+
+```{r}
+summary_model_2
+```
+
+Den andra modellen inkluderar fler variabler och förklarar ungefär 75 %
+av variationen i försäkringskostnaderna (R² ≈ 0,75), vilket är en
+förbättring jämfört med den första modellen. Variabler som ålder, BMI,
+rökning, kronisk sjukdom, försäkringsplan, tidigare olyckor och tidigare
+skadeanmälningar har ett statistiskt signifikant samband med
+försäkringskostnaden. Däremot verkar kön, region, antal barn och årliga
+hälsokontroller inte ha någon tydlig påverkan i modellen eftersom deras
+p-värden är höga.
+
+```{r}
+predict_vs_real
+```
+
+Grafen jämför modellens predikterade försäkringskostnader med de
+faktiska kostnaderna. Det finns ett tydligt positivt samband, vilket
+visar att modellen lyckas fånga den övergripande trenden i datan.
+Samtidigt finns det en viss spridning runt den röda linjen och några
+avvikande värden, vilket innebär att modellen inte förutsäger alla
+kostnader helt exakt. Överlag verkar modellen ändå ge relativt bra
+uppskattningar av försäkringskostnaderna.
